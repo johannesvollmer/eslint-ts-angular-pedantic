@@ -109,7 +109,7 @@ describe('angular-input-required-consistency', () => {
           }
         `,
       },
-      // Invalid: @Input() with exclamation mark but not required
+      // Invalid: @Input() with exclamation mark but not required - no autofix
       {
         code: `
           class MyComponent {
@@ -123,13 +123,9 @@ describe('angular-input-required-consistency', () => {
             data: { propertyName: 'myProp' },
           },
         ],
-        output: `
-          class MyComponent {
-            @Input({ required: true }) myProp!: string;
-          }
-        `,
+        // No output - both solutions are valid (remove ! or add required: true)
       },
-      // Invalid: @Input with exclamation mark but not required
+      // Invalid: @Input with exclamation mark but not required - no autofix
       {
         code: `
           class MyComponent {
@@ -143,13 +139,9 @@ describe('angular-input-required-consistency', () => {
             data: { propertyName: 'myProp' },
           },
         ],
-        output: `
-          class MyComponent {
-            @Input({ required: true }) myProp!: string;
-          }
-        `,
+        // No output - both solutions are valid (remove ! or add required: true)
       },
-      // Invalid: @Input({ alias: 'prop' }) with exclamation mark but not required
+      // Invalid: @Input({ alias: 'prop' }) with exclamation mark but not required - no autofix
       {
         code: `
           class MyComponent {
@@ -163,13 +155,9 @@ describe('angular-input-required-consistency', () => {
             data: { propertyName: 'myProp' },
           },
         ],
-        output: `
-          class MyComponent {
-            @Input({ required: true, alias: 'prop' }) myProp!: string;
-          }
-        `,
+        // No output - both solutions are valid (remove ! or add required: true)
       },
-      // Invalid: @Input({}) with exclamation mark but not required
+      // Invalid: @Input({}) with exclamation mark but not required - no autofix
       {
         code: `
           class MyComponent {
@@ -183,11 +171,7 @@ describe('angular-input-required-consistency', () => {
             data: { propertyName: 'myProp' },
           },
         ],
-        output: `
-          class MyComponent {
-            @Input({ required: true }) myProp!: string;
-          }
-        `,
+        // No output - both solutions are valid (remove ! or add required: true)
       },
       // Invalid: Multiple issues in one component
       {
@@ -211,7 +195,7 @@ describe('angular-input-required-consistency', () => {
         output: `
           class MyComponent {
             @Input({ required: true }) prop1!: string;
-            @Input({ required: true }) prop2!: string;
+            @Input() prop2!: string;
           }
         `,
       },

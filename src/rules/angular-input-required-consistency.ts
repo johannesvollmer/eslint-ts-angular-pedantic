@@ -20,7 +20,7 @@ export const angularInputRequiredConsistency = ESLintUtils.RuleCreator(
     },
     messages: {
       requiredInputNeedsExclamation: 'Property `{{propertyName}}` has @Input({ required: true }) but is missing the definite assignment assertion (!).',
-      exclamationNeedsRequiredInput: 'Property `{{propertyName}}` has definite assignment assertion (!) but @Input is not marked as required.',
+      exclamationNeedsRequiredInput: 'Property `{{propertyName}}` has definite assignment assertion (!) but @Input is not marked as required. Either add `required: true` to @Input or remove the `!` assertion.',
       requiresStrictNullChecks: 'Checking Angular Input consistency requires `strictNullChecks` to be enabled in tsconfig, and requires full type information (using the typescript parser for eslint).',
     },
     schema: [],
@@ -153,38 +153,10 @@ export const angularInputRequiredConsistency = ESLintUtils.RuleCreator(
             node,
             messageId: 'exclamationNeedsRequiredInput',
             data: { propertyName } satisfies MessageData,
-            fix(fixer) {
-              const expression = inputDecorator.expression;
-              const sourceCode = context.sourceCode;
-              
-              // If @Input has no arguments, add { required: true }
-              if (expression.type === 'Identifier') {
-                return fixer.replaceText(inputDecorator, '@Input({ required: true })');
-              }
-              
-              // If @Input() with empty args, add { required: true }
-              if (expression.type === 'CallExpression' && expression.arguments.length === 0) {
-                return fixer.replaceText(inputDecorator, '@Input({ required: true })');
-              }
-              
-              // If @Input({ ... }) exists, add required: true to the object
-              if (expression.type === 'CallExpression' && 
-                  expression.arguments.length > 0 &&
-                  expression.arguments[0].type === 'ObjectExpression') {
-                const objectExpr = expression.arguments[0] as TSESTree.ObjectExpression;
-                
-                if (objectExpr.properties.length === 0) {
-                  // Empty object, replace with { required: true }
-                  return fixer.replaceText(objectExpr, '{ required: true }');
-                } else {
-                  // Add required: true as first property
-                  const firstProp = objectExpr.properties[0];
-                  return fixer.insertTextBefore(firstProp, 'required: true, ');
-                }
-              }
-              
-              return null;
-            },
+            // No autofix provided - both solutions are valid:
+            // 1. Remove the ! from the property
+            // 2. Add required: true to @Input
+            // The developer must decide which is appropriate
           });
         }
       },

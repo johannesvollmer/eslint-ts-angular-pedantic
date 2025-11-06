@@ -116,14 +116,13 @@ class MyComponent {
 
 ## Auto-Fix
 
-The rule supports auto-fix in most cases:
+The rule supports auto-fix in specific cases:
 
-- Adds `!` when `@Input({ required: true })` is present
-- Adds `required: true` to `@Input()` when `!` is present
-- Handles `@Input` with and without parentheses
-- Handles `@Input` with existing options (e.g., `alias`)
+- **Adds `!` when `@Input({ required: true })` is present** - Automatically adds the definite assignment assertion to match the required input
 
-**Note:** Auto-fix is not available when converting from optional (`?`) to required (`!`), as this requires manual intervention to ensure the property is always provided.
+**Note:** Auto-fix is **not available** in the following cases:
+- When converting from optional (`?`) to required (`!`) - requires manual intervention to ensure the property is always provided
+- When a property has `!` but `@Input` is not required - both solutions are valid (remove `!` or add `required: true`), so the developer must decide which is appropriate
 
 ## Why use this rule?
 
